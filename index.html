@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Gradient Descent Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Interactive teaching tool</p>
+          <h1>Gradient Descent Studio</h1>
+          <p class="hero-text">
+            One synchronized workspace for the forward pass, the loss surface,
+            the fitted curve, and the math that connects them.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-label">Step</span>
+            <strong id="step-count">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Loss</span>
+            <strong id="loss-value">0.000</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Gradient size</span>
+            <strong id="gradient-value">0.000</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Model snapshot</span>
+            <strong id="model-summary">w = 0.00, b = 0.00</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="control-deck">
+        <div class="control-block">
+          <span class="control-label">Model</span>
+          <div class="segmented-control" role="tablist" aria-label="Model mode">
+            <button id="mode-linear" class="mode-button active" type="button">
+              Linear Regression
+            </button>
+            <button id="mode-nn" class="mode-button" type="button">
+              Tiny Neural Network
+            </button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <span class="control-label">Training</span>
+          <div class="action-row">
+            <button id="step-button" type="button">Single step</button>
+            <button id="train-button" type="button">Train 25 steps</button>
+            <button id="play-button" type="button">Play</button>
+            <button id="reset-button" type="button" class="ghost">
+              Reset
+            </button>
+          </div>
+          <div class="numeric-grid">
+            <label class="number-block" for="train-steps">
+              <span>Train steps</span>
+              <input
+                id="train-steps"
+                class="number-input"
+                type="number"
+                min="1"
+                step="1"
+                value="25"
+              />
+            </label>
+            <label class="number-block" for="learning-rate">
+              <span>Learning rate</span>
+              <input
+                id="learning-rate"
+                class="number-input"
+                type="number"
+                min="0"
+                step="any"
+                value="0.08"
+              />
+            </label>
+          </div>
+          <p class="control-note">
+            One training step uses the whole visible dataset, so in this demo
+            one step is one epoch.
+          </p>
+        </div>
+
+        <div class="slider-grid">
+          <label class="slider-block" for="sample-slider">
+            <span>Selected example</span>
+            <div class="slider-header">
+              <input
+                id="sample-slider"
+                type="range"
+                min="0"
+                max="8"
+                step="1"
+                value="3"
+              />
+              <strong id="sample-value">sample 3</strong>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <main class="workspace">
+        <section class="visual-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Left side</p>
+                <h2>Forward pass</h2>
+              </div>
+              <p class="panel-caption">
+                Follow one selected example as it becomes a prediction.
+              </p>
+            </div>
+            <div class="step-ribbon" id="step-ribbon"></div>
+            <svg
+              id="network-svg"
+              class="network-svg"
+              viewBox="0 0 560 340"
+              aria-label="Network diagram"
+            ></svg>
+            <div id="matrix-breakdown" class="matrix-breakdown"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Middle view</p>
+                <h2>Loss landscape</h2>
+              </div>
+              <p class="panel-caption" id="landscape-caption">
+                The current parameters are the bright point on the map.
+              </p>
+            </div>
+            <canvas
+              id="landscape-canvas"
+              class="chart-canvas landscape-canvas"
+            ></canvas>
+            <p class="panel-footnote">
+              Click anywhere on the landscape to move the model there instantly.
+            </p>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Right side</p>
+                <h2>Fit to the data</h2>
+              </div>
+              <p class="panel-caption" id="fit-caption">
+                Watch the line or curve adjust as the loss falls.
+              </p>
+            </div>
+            <canvas id="fit-canvas" class="chart-canvas fit-canvas"></canvas>
+          </article>
+        </section>
+
+        <section class="explanation-grid">
+          <article class="panel explanation-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Dynamic math</p>
+                <h2>Current equations</h2>
+              </div>
+            </div>
+            <div id="current-math" class="explanation-copy"></div>
+          </article>
+
+          <article class="panel explanation-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Derivatives</p>
+                <h2>Why the gradient matters</h2>
+              </div>
+            </div>
+            <div id="derivative-math" class="explanation-copy"></div>
+          </article>
+
+          <article class="panel explanation-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Core intuition</p>
+                <h2>What to notice</h2>
+              </div>
+            </div>
+            <div id="concept-copy" class="explanation-copy"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
